@@ -1,7 +1,10 @@
+import { ApplicationRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
 import { InformationComponent } from './information.component';
+import { AutomaticScrollService } from '../../shared/services/automatic-scroll.service';
+import { LanguagePromptService } from '../../shared/services/language-prompt.service';
 
 describe('InformationComponent', () => {
   let fixture: ComponentFixture<InformationComponent>;
@@ -70,5 +73,61 @@ describe('InformationComponent', () => {
     expect(component.section).toBe('jail');
     expect(component.contentVisible).toBeTrue();
     expect(router.navigate).toHaveBeenCalledWith([], jasmine.objectContaining({ queryParams: { section: 'jail' } }));
+  });
+
+  it('dismisses the first-visit language prompt when a section is chosen', () => {
+    const prompt = TestBed.inject(LanguagePromptService);
+    const dismissSpy = spyOn(prompt, 'dismiss').and.callThrough();
+    prompt.show();
+    expect(prompt.isDismissed()).toBeFalse();
+
+    fixture.nativeElement.querySelectorAll('.choice')[1].click();
+    fixture.detectChanges();
+
+    expect(dismissSpy).toHaveBeenCalled();
+    expect(prompt.isDismissed()).toBeTrue();
+  });
+
+  it('scrolls to the matching card on mobile when a selector is chosen', async () => {
+    const scroll = TestBed.inject(AutomaticScrollService);
+    const scrollSpy = spyOn(scroll, 'scrollTo').and.callFake(() => Promise.resolve());
+    spyOn(window, 'matchMedia').and.callFake((query: string) => ({
+      matches: query.includes('740px'),
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false
+    } as MediaQueryList));
+    const flushRender = () => new Promise(resolve => setTimeout(resolve, 50));
+
+    // Attach the fixture view like a real app so afterNextRender runs after the
+    // section panel is rendered, matching production timing.
+    TestBed.inject(ApplicationRef).attachView(fixture.componentRef.hostView);
+
+    const buttons: HTMLButtonElement[] = Array.from(fixture.nativeElement.querySelectorAll('.choice'));
+    buttons[1].click();
+    // On mobile the slide-in waits for the scroll to finish.
+    expect(component.scrollRevealPending).toBeTrue();
+    expect(component.sectionEnter).toBeNull();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.section-panel--awaiting-scroll')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('.section-panel--from-right')).toBeFalsy();
+
+    await flushRender();
+    fixture.detectChanges();
+    expect(scrollSpy).toHaveBeenCalled();
+    expect((scrollSpy.calls.mostRecent().args[0] as HTMLElement).id).toBe('visits-section');
+    expect(component.scrollRevealPending).toBeFalse();
+    expect(component.sectionEnter).toBe('right');
+    expect(fixture.nativeElement.querySelector('.section-panel--from-right')).toBeTruthy();
+
+    buttons[0].click();
+    await flushRender();
+    fixture.detectChanges();
+    expect((scrollSpy.calls.mostRecent().args[0] as HTMLElement).id).toBe('directory-section');
+    expect(component.sectionEnter).toBe('left');
   });
 });
