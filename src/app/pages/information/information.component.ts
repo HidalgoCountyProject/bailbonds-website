@@ -26,7 +26,7 @@ type Section = 'jail' | 'courthouse';
   styleUrls: ['./information.component.css']
 })
 export class InformationComponent {
-  readonly directoryUrl = 'https://www.hidalgocounty.us/m/directory/department?did=139';
+  readonly directoryUrl = 'https://www.hidalgocounty.us/m/directory';
   readonly detentionUrl = 'https://www.hidalgocounty.us/3007/Detention';
   readonly inmateCommunicationUrl =
     'https://www.hidalgocounty.us/3007/Detention#docaccess-bbc76a7f22f869aa322b865d2d70a10094838f3c3acdc2677187d3c24b482b00';

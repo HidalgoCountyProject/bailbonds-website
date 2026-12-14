@@ -373,7 +373,7 @@ export const translations: Record<Language, TranslationSet> = {
     'info.call.court': 'Call',
     'info.directions': 'Directions',
     'info.directory.title': 'Hidalgo County Court House Directory',
-    'info.directory.official': 'Official directory ↗',
+    'info.directory.official': 'Official county directory ↗',
     'info.directory.search_label': 'Search the court directory',
     'info.directory.search_aria': 'Search court, judge, staff member, or phone',
     'info.directory.placeholder': 'Court, name, or phone number',
