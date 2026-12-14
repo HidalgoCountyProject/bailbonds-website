@@ -45,6 +45,7 @@ export class HeaderComponent implements OnInit, AfterViewInit, OnDestroy {
   currentLanguage: Language = 'en';
   private logoAnimationInterval: any = null;
   private readonly ANIMATION_INTERVAL = 20000; // Animation interval in ms (20 seconds)
+  private lastNavigationPath = '';
 
   constructor(
     private renderer: Renderer2, 
@@ -86,6 +87,14 @@ export class HeaderComponent implements OnInit, AfterViewInit, OnDestroy {
         if (event instanceof NavigationEnd) {
           if (event.url.startsWith('/wizard')) {
             this.dismissLanguagePrompt();
+          }
+          // Moving to a different page starts at the top; query-param updates on the
+          // same page (e.g. Information section tabs) are excluded so their own
+          // scroll behavior is not interrupted.
+          const path = event.urlAfterRedirects.split('?')[0].split('#')[0];
+          if (path !== this.lastNavigationPath) {
+            this.lastNavigationPath = path;
+            this.scrollPageToTop();
           }
         }
       });
@@ -183,6 +192,22 @@ export class HeaderComponent implements OnInit, AfterViewInit, OnDestroy {
       this.languagePromptTimer = null;
     }
     this.languagePromptService.dismiss();
+  }
+
+  /**
+   * Reset to the top when changing pages. iOS Safari can reapply the previous
+   * scroll offset after the route view swaps (and may restore it from history),
+   * so repeat the reset after the new view has painted.
+   */
+  private scrollPageToTop(): void {
+    if (!this.isBrowser) return;
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const toTop = () => window.scrollTo(0, 0);
+    toTop();
+    requestAnimationFrame(() => {
+      toTop();
+      setTimeout(toTop, 0);
+    });
   }
 
   private updateHeaderHeight(): void {

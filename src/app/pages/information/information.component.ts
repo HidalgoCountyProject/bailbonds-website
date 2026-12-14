@@ -68,6 +68,16 @@ export class InformationComponent {
     // Apply on the server too so the rendered panel matches what the client hydrates.
     const initialSection = this.route.snapshot?.queryParamMap.get('section') ?? null;
     this.applySectionFromRoute(initialSection);
+    if (!initialSection) {
+      // Opening the page on mobile should always show the selector cards at the top,
+      // even if the browser tries to restore the previous page's scroll position.
+      afterNextRender(() => {
+        if (this.destroyed || !this.isMobileViewport()) return;
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        window.scrollTo(0, 0);
+        requestAnimationFrame(() => window.scrollTo(0, 0));
+      }, { injector: this.injector });
+    }
     this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
       this.applySectionFromRoute(params.get('section'));
     });
