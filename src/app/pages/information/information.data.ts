@@ -5,21 +5,13 @@
 // Review these sources when updating contact details or visitation schedules.
 export interface Court {
   name: string; phone: string; fax?: string; floor: string; hours?: string; mailing?: string;
+  address?: string;
   staff: [string, string, string, string?, string?][]; url?: string; notes?: string; email?: string;
   tollFree?: string; hideStaffHeading?: boolean; staffPhotos?: Record<string, string>;
   staffInitials?: Record<string, string>;
 }
 
 export const COURTS: Court[] = [
-  {
-    "name": "District Clerk’s Office",
-    "phone": "956-318-2200",
-    "fax": "956-318-2251",
-    "floor": "2nd Floor",
-    "mailing": "District Clerks Office, P.O. Box 87, Edinburg, TX 78539",
-    "staff": [],
-    "url": "https://www.hidalgocounty.us/m/directory/department?did=139"
-  },
   {
     "name": "County Clerk’s Office",
     "phone": "956-318-2100",
@@ -35,27 +27,6 @@ export const COURTS: Court[] = [
         "Arturo Guajardo, Jr.",
         "County Clerk",
         "956-318-2100"
-      ]
-    ],
-    "url": "https://www.hidalgocounty.us/m/directory/department?did=139"
-  },
-  {
-    "name": "District Clerk",
-    "staffInitials": { "Laura Hinojosa": "LH" },
-    "hideStaffHeading": true,
-    "email": "districtclerk@co.hidalgo.tx.us",
-    "phone": "956-318-2200",
-    "fax": "956-318-2251",
-    "floor": "Not listed",
-    "hours": "Monday–Friday, 8:00 AM–5:00 PM",
-    "mailing": "P.O. Box 87, Edinburg, TX 78539",
-    "staff": [
-      [
-        "Laura Hinojosa",
-        "District Clerk",
-        "956-318-2200",
-        "districtclerk@co.hidalgo.tx.us",
-        "Email Laura Hinojosa"
       ]
     ],
     "url": "https://www.hidalgocounty.us/m/directory/department?did=139"
@@ -89,42 +60,6 @@ export const COURTS: Court[] = [
         "Jaime Palacios",
         "Judge Court of Law",
         "956-318-2380"
-      ]
-    ]
-  },
-  {
-    "name": "Probate Court",
-    "hideStaffHeading": true,
-    "staffInitials": { "Regina Moreno": "RM" },
-    "staffPhotos": { "JoAnne Garcia": "assets/images/joanne-garcia.jpg" },
-    "phone": "956-318-2385",
-    "floor": "3rd Floor",
-    "hours": "Monday–Friday, 8:00 AM–5:00 PM",
-    "staff": [
-      [
-        "JoAnne Garcia",
-        "Probate Judge",
-        "956-318-2385"
-      ],
-      [
-        "Regina Moreno",
-        "Court Coordinator",
-        "956-318-2385"
-      ]
-    ]
-  },
-  {
-    "name": "Probate Court 2",
-    "hideStaffHeading": true,
-    "staffPhotos": { "Aissa I. Garza": "assets/images/aissa-garza.jpg" },
-    "phone": "956-292-7631",
-    "floor": "Room 3A-100",
-    "hours": "Monday–Friday, 8:00 AM–5:00 PM",
-    "staff": [
-      [
-        "Aissa I. Garza",
-        "Judge",
-        ""
       ]
     ]
   },
@@ -292,6 +227,308 @@ export const COURTS: Court[] = [
       [
         "Alex Garcia",
         "Bailiff",
+        ""
+      ]
+    ]
+  },
+  {
+    "name": "District Clerk’s Office",
+    "phone": "956-318-2200",
+    "fax": "956-318-2251",
+    "floor": "2nd Floor",
+    "mailing": "District Clerks Office, P.O. Box 87, Edinburg, TX 78539",
+    "staff": [],
+    "url": "https://www.hidalgocounty.us/m/directory/department?did=139"
+  },
+  {
+    "name": "District Clerk",
+    "staffInitials": { "Laura Hinojosa": "LH" },
+    "hideStaffHeading": true,
+    "email": "districtclerk@co.hidalgo.tx.us",
+    "phone": "956-318-2200",
+    "fax": "956-318-2251",
+    "floor": "Not listed",
+    "hours": "Monday–Friday, 8:00 AM–5:00 PM",
+    "mailing": "P.O. Box 87, Edinburg, TX 78539",
+    "staff": [
+      [
+        "Laura Hinojosa",
+        "District Clerk",
+        "956-318-2200",
+        "districtclerk@co.hidalgo.tx.us",
+        "Email Laura Hinojosa"
+      ]
+    ],
+    "url": "https://www.hidalgocounty.us/m/directory/department?did=139"
+  },
+  {
+    "name": "92nd District Court",
+    "hideStaffHeading": true,
+    "staffPhotos": { "Luis M. Singleterry": "assets/images/luis-singleterry.png" },
+    "staffInitials": { "Luis M. Singleterry": "LS", "Victor Hernandez": "VH", "Heriberto Perez": "HP" },
+    "phone": "956-318-2250",
+    "fax": "956-318-2345",
+    "floor": "6th Floor",
+    "staff": [
+      ["Luis M. Singleterry", "Judge", "956-318-2250"],
+      ["Victor Hernandez", "Court Coordinator", "956-318-2250", "victor.hernandez@co.hidalgo.tx.us"],
+      ["Heriberto Perez", "Bailiff", "956-318-2250", "heriberto.perez@co.hidalgo.tx.us"]
+    ],
+    "url": "https://www.hidalgocounty.us/m/directory/department?did=33"
+  },
+  {
+    "name": "93rd District Court",
+    "hideStaffHeading": true,
+    "staffPhotos": { "Fernando Mancias": "assets/images/fernando-mancias.jpg" },
+    "staffInitials": { "Fernando Mancias": "FM" },
+    "phone": "956-318-2255",
+    "fax": "956-318-2552",
+    "floor": "6th Floor",
+    "hours": "Monday–Friday, 8:00 AM–5:00 PM",
+    "staff": [
+      ["Fernando Mancias", "Judge", "956-318-2255"]
+    ],
+    "url": "https://www.hidalgocounty.us/m/directory/department?did=50"
+  },
+  {
+    "name": "139th District Court",
+    "hideStaffHeading": true,
+    "staffPhotos": { "J.R. \"Bobby\" Flores": "assets/images/bobby-flores.jpg" },
+    "staffInitials": {
+      "J.R. \"Bobby\" Flores": "JF",
+      "Norberto Gonzalez": "NG",
+      "Cecilia Paz": "CP",
+      "Maria Ramirez": "MR",
+      "Victoria Rodriguez": "VR"
+    },
+    "phone": "956-318-2260",
+    "fax": "956-383-7608",
+    "floor": "6th Floor",
+    "hours": "Monday–Friday, 8:00 AM–5:00 PM",
+    "staff": [
+      ["J.R. \"Bobby\" Flores", "Judge", "956-318-2260"],
+      ["Norberto Gonzalez", "Bailiff", ""],
+      ["Cecilia Paz", "Court Coordinator", ""],
+      ["Maria Ramirez", "Assistant Court Coordinator", ""],
+      ["Victoria Rodriguez", "Court Reporter", ""]
+    ],
+    "url": "https://www.hidalgocounty.us/m/directory/department?did=46"
+  },
+  {
+    "name": "206th District Court",
+    "hideStaffHeading": true,
+    "staffPhotos": { "Rose Guerra Reyna": "assets/images/rose-guerra-reyna.jpg" },
+    "staffInitials": {
+      "Rose Guerra Reyna": "RR",
+      "Diana Thrash": "DT",
+      "Delma Silva": "DS",
+      "Leobardo Romero": "LR"
+    },
+    "phone": "956-318-2265",
+    "fax": "956-318-2005",
+    "floor": "6th Floor",
+    "hours": "Monday–Friday, 8:00 AM–5:00 PM",
+    "staff": [
+      ["Rose Guerra Reyna", "Judge", "956-318-2265"],
+      ["Diana Thrash", "Court Reporter", "956-318-2265"],
+      ["Delma Silva", "Court Coordinator", "956-318-2265"],
+      ["Leobardo Romero", "Assistant Court Coordinator", "956-318-2265"]
+    ],
+    "url": "https://www.hidalgocounty.us/m/directory/department?did=51"
+  },
+  {
+    "name": "275th District Court",
+    "hideStaffHeading": true,
+    "staffPhotos": { "Marla Cuellar": "assets/images/marla-cuellar.jpg" },
+    "staffInitials": { "Marla Cuellar": "MC" },
+    "phone": "956-318-2270",
+    "fax": "956-318-2589",
+    "floor": "6th Floor",
+    "hours": "Monday–Friday, 8:00 AM–5:00 PM",
+    "staff": [
+      ["Marla Cuellar", "Judge", "956-318-2270"]
+    ],
+    "url": "https://www.hidalgocounty.us/m/directory/department?did=52"
+  },
+  {
+    "name": "332nd District Court",
+    "hideStaffHeading": true,
+    "staffInitials": {
+      "Juan R. Alvarez": "JA",
+      "Mona Rodriguez": "MR",
+      "Lizette Gonzalez": "LG",
+      "Hector Trevino": "HT",
+      "Emily E. Cardenas": "EC"
+    },
+    "phone": "956-318-2275",
+    "fax": "956-318-2698",
+    "floor": "6th Floor",
+    "hours": "Monday–Friday, 8:00 AM–5:00 PM",
+    "staff": [
+      ["Juan R. Alvarez", "Judge", ""],
+      ["Mona Rodriguez", "Court Coordinator", "", "mona.rodriguez@co.hidalgo.tx.us"],
+      ["Lizette Gonzalez", "Assistant Court Coordinator", "", "lizette.gonzalez@co.hidalgo.tx.us"],
+      ["Hector Trevino", "Court Officer", "", "hector.trevino@hidalgocountycscd.org"],
+      ["Emily E. Cardenas", "Court Reporter", "", "emily.cardenas@co.hidalgo.tx.us"]
+    ],
+    "url": "https://www.hidalgocounty.us/m/directory/department?did=34"
+  },
+  {
+    "name": "370th District Court",
+    "hideStaffHeading": true,
+    "staffPhotos": { "Noe Gonzalez": "assets/images/noe-gonzalez.jpg" },
+    "staffInitials": { "Noe Gonzalez": "NG" },
+    "phone": "956-318-2280",
+    "fax": "956-318-2285",
+    "floor": "7th Floor",
+    "staff": [
+      ["Noe Gonzalez", "Judge", "956-318-2280"]
+    ],
+    "url": "https://www.hidalgocounty.us/m/directory/department?did=53"
+  },
+  {
+    "name": "389th District Court",
+    "hideStaffHeading": true,
+    "staffPhotos": { "Leticia \"Letty\" Lopez": "assets/images/letty-lopez.jpg" },
+    "staffInitials": {
+      "Leticia \"Letty\" Lopez": "LL",
+      "Alfredo A. Cantu": "AC",
+      "Aida Rodriguez": "AR",
+      "Raquel Flores": "RF",
+      "Regina Vasquez": "RV"
+    },
+    "phone": "956-318-2080",
+    "fax": "956-318-2084",
+    "floor": "7th Floor",
+    "hours": "Monday–Friday, 8:00 AM–5:00 PM",
+    "staff": [
+      ["Leticia \"Letty\" Lopez", "Judge", "956-318-2080"],
+      ["Alfredo A. Cantu", "Assistant Court Coordinator", "956-318-2080"],
+      ["Aida Rodriguez", "Court Coordinator", "956-318-2080"],
+      ["Raquel Flores", "Bailiff", "956-318-2080"],
+      ["Regina Vasquez", "Court Reporter", ""]
+    ],
+    "url": "https://www.hidalgocounty.us/m/directory/department?did=54"
+  },
+  {
+    "name": "398th District Court",
+    "hideStaffHeading": true,
+    "staffPhotos": { "Keno Vasquez": "assets/images/keno-vasquez.jpg" },
+    "staffInitials": { "Keno Vasquez": "KV" },
+    "phone": "956-318-2470",
+    "fax": "956-318-2475",
+    "floor": "7th Floor",
+    "hours": "Monday–Friday, 8:00 AM–5:00 PM",
+    "staff": [
+      ["Keno Vasquez", "Judge", "956-318-2470"]
+    ],
+    "url": "https://www.hidalgocounty.us/m/directory/department?did=35"
+  },
+  {
+    "name": "430th District Court",
+    "hideStaffHeading": true,
+    "staffInitials": {
+      "Orlando J. Esquivel": "OE",
+      "Jessica Maye": "JM",
+      "Taylor Ramirez": "TR",
+      "Roman Rodriguez": "RR",
+      "Annett Avalos": "AA"
+    },
+    "phone": "956-318-2900",
+    "fax": "956-381-0477",
+    "floor": "7th Floor",
+    "staff": [
+      ["Orlando J. Esquivel", "Judge", ""],
+      ["Jessica Maye", "Court Coordinator", "", "jessica.maye@co.hidalgo.tx.us"],
+      ["Taylor Ramirez", "Assistant Court Coordinator", "", "taylor.ramirez@co.hidalgo.tx.us"],
+      ["Roman Rodriguez", "Bailiff", "", "roman.grodriguez@co.hidalgo.tx.us"],
+      ["Annett Avalos", "Court Reporter", "", "annett.avalos@co.hidalgo.tx.us"]
+    ],
+    "url": "https://www.hidalgocounty.us/m/directory/department?did=55"
+  },
+  {
+    "name": "449th District Court",
+    "hideStaffHeading": true,
+    "staffPhotos": { "Renee R. Betancourt": "assets/images/renee-betancourt.jpg" },
+    "staffInitials": { "Renee R. Betancourt": "RB", "Melissa Flores": "MF" },
+    "phone": "956-381-0744",
+    "fax": "956-381-0730",
+    "floor": "Not listed",
+    "hours": "Monday–Friday, 8:00 AM–5:00 PM",
+    "address": "1001 N. Doolittle Rd.",
+    "staff": [
+      ["Renee R. Betancourt", "Judge", "956-381-0744"],
+      ["Melissa Flores", "Court Coordinator", ""]
+    ],
+    "url": "https://www.hidalgocounty.us/m/directory/department?did=56"
+  },
+  {
+    "name": "464th District Court",
+    "hideStaffHeading": true,
+    "staffInitials": {
+      "Angela Zuniga": "AZ",
+      "Orlando Cantu": "OC",
+      "Alexa Leal": "AL",
+      "Damian Carranza": "DC"
+    },
+    "phone": "956-292-7046",
+    "floor": "7th Floor",
+    "staff": [
+      ["Angela Zuniga", "Court Reporter", "", "angela.zuniga@co.hidalgo.tx.us"],
+      ["Orlando Cantu", "Bailiff/Interpreter", "", "orlando.cantu@co.hidalgo.tx.us"],
+      ["Alexa Leal", "Court Coordinator", "", "alexa.leal@co.hidalgo.tx.us"],
+      ["Damian Carranza", "Assistant Court Coordinator", "", "damian.carranza1@co.hidalgo.tx.us"]
+    ],
+    "url": "https://www.hidalgocounty.us/m/directory/department?did=137"
+  },
+  {
+    "name": "476th District Court",
+    "hideStaffHeading": true,
+    "staffInitials": {
+      "Ysmael D. Fonseca": "YF",
+      "Nereida Lopez-Singleterry": "NL"
+    },
+    "phone": "956-292-7044",
+    "floor": "7th Floor",
+    "hours": "Monday–Friday, 8:00 AM–5:00 PM",
+    "staff": [
+      ["Ysmael D. Fonseca", "Judge", ""],
+      ["Nereida Lopez-Singleterry", "Judge", ""]
+    ],
+    "url": "https://www.hidalgocounty.us/m/directory/department?did=143"
+  },
+  {
+    "name": "Probate Court",
+    "hideStaffHeading": true,
+    "staffInitials": { "Regina Moreno": "RM" },
+    "staffPhotos": { "JoAnne Garcia": "assets/images/joanne-garcia.jpg" },
+    "phone": "956-318-2385",
+    "floor": "3rd Floor",
+    "hours": "Monday–Friday, 8:00 AM–5:00 PM",
+    "staff": [
+      [
+        "JoAnne Garcia",
+        "Probate Judge",
+        "956-318-2385"
+      ],
+      [
+        "Regina Moreno",
+        "Court Coordinator",
+        "956-318-2385"
+      ]
+    ]
+  },
+  {
+    "name": "Probate Court 2",
+    "hideStaffHeading": true,
+    "staffPhotos": { "Aissa I. Garza": "assets/images/aissa-garza.jpg" },
+    "phone": "956-292-7631",
+    "floor": "Room 3A-100",
+    "hours": "Monday–Friday, 8:00 AM–5:00 PM",
+    "staff": [
+      [
+        "Aissa I. Garza",
+        "Judge",
         ""
       ]
     ]

@@ -10,7 +10,9 @@ const STAFF_ROLE_ES: Record<string, string> = {
   'Court Coordinator': 'Coordinador de la corte (Court Coordinator)',
   'Assistant Court Coordinator': 'Coordinador asistente de la corte (Assistant Court Coordinator)',
   'Court Reporter': 'Reportero judicial (Court Reporter)',
-  'Bailiff': 'Alguacil (Bailiff)'
+  'Bailiff': 'Alguacil (Bailiff)',
+  'Court Officer': 'Oficial de la corte (Court Officer)',
+  'Bailiff/Interpreter': 'Alguacil/intérprete (Bailiff/Interpreter)'
 };
 
 const FLOOR_ES: Record<string, string> = {
@@ -19,6 +21,8 @@ const FLOOR_ES: Record<string, string> = {
   '3rd Floor': '3.er piso (3rd Floor)',
   '4th Floor': '4.º piso (4th Floor)',
   '5th Floor': '5.º piso (5th Floor)',
+  '6th Floor': '6.º piso (6th Floor)',
+  '7th Floor': '7.º piso (7th Floor)',
   'Not listed': 'No indicado en el directorio',
   'Room 3A-100': 'Room 3A-100'
 };

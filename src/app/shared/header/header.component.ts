@@ -1,9 +1,11 @@
-import { Component, OnInit, HostListener, Renderer2, ElementRef, AfterViewInit, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener, Renderer2, ElementRef, AfterViewInit, Inject, PLATFORM_ID, DestroyRef, inject } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule, Router, NavigationEnd } from '@angular/router';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NgClass } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { LanguageService, Language } from '../services/language.service';
+import { LanguagePromptService } from '../services/language-prompt.service';
 import { TranslatePipe } from '../pipes/translate.pipe';
 import { trigger, transition, style, animate } from '@angular/animations';
 import { PopupService } from '../../services/popup.service';
@@ -27,9 +29,11 @@ import { AutomaticScrollService } from '../services/automatic-scroll.service';
     ])
   ]
 })
-export class HeaderComponent implements OnInit, AfterViewInit {
+export class HeaderComponent implements OnInit, AfterViewInit, OnDestroy {
   isMobileMenuOpen = false;
   showLanguagePrompt = false;
+  private languagePromptTimer: ReturnType<typeof setTimeout> | null = null;
+  private readonly destroyRef = inject(DestroyRef);
   private lastScrollTop = 0;
   private headerHidden = false;
   private scrollThreshold = 100; // Minimum scroll before header can hide
@@ -41,6 +45,7 @@ export class HeaderComponent implements OnInit, AfterViewInit {
   currentLanguage: Language = 'en';
   private logoAnimationInterval: any = null;
   private readonly ANIMATION_INTERVAL = 20000; // Animation interval in ms (20 seconds)
+  private lastNavigationPath = '';
 
   constructor(
     private renderer: Renderer2, 
@@ -49,7 +54,8 @@ export class HeaderComponent implements OnInit, AfterViewInit {
     private languageService: LanguageService,
     private popupService: PopupService,
     private router: Router,
-    private automaticScroll: AutomaticScrollService
+    private automaticScroll: AutomaticScrollService,
+    private languagePromptService: LanguagePromptService
   ) { 
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
@@ -59,12 +65,19 @@ export class HeaderComponent implements OnInit, AfterViewInit {
     this.languageService.currentLanguage$.subscribe(lang => {
       this.currentLanguage = lang;
     });
+
+    // The prompt state lives in LanguagePromptService so other views can dismiss it.
+    this.languagePromptService.visible$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(visible => {
+        this.showLanguagePrompt = visible;
+      });
     
     // Show the language prompt only if we're not on the wizard flow
     if (this.isBrowser) {
       // Slight delay to ensure page has loaded
       setTimeout(() => {
-        if (!this.isWizardRoute()) {
+        if (!this.isWizardRoute() && !this.languagePromptService.isDismissed()) {
           this.displayLanguagePrompt();
         }
       }, 1500);
@@ -72,8 +85,16 @@ export class HeaderComponent implements OnInit, AfterViewInit {
       // Hide prompt when navigating into wizard flow (in case user arrives there later)
       this.router.events.subscribe(event => {
         if (event instanceof NavigationEnd) {
-          if ((event as NavigationEnd).url.startsWith('/wizard')) {
+          if (event.url.startsWith('/wizard')) {
             this.dismissLanguagePrompt();
+          }
+          // Moving to a different page starts at the top; query-param updates on the
+          // same page (e.g. Information section tabs) are excluded so their own
+          // scroll behavior is not interrupted.
+          const path = event.urlAfterRedirects.split('?')[0].split('#')[0];
+          if (path !== this.lastNavigationPath) {
+            this.lastNavigationPath = path;
+            this.scrollPageToTop();
           }
         }
       });
@@ -99,6 +120,9 @@ export class HeaderComponent implements OnInit, AfterViewInit {
     // Clear logo animation interval if it exists
     if (this.logoAnimationInterval) {
       clearInterval(this.logoAnimationInterval);
+    }
+    if (this.languagePromptTimer) {
+      clearTimeout(this.languagePromptTimer);
     }
   }
   
@@ -147,14 +171,12 @@ export class HeaderComponent implements OnInit, AfterViewInit {
   }
 
   displayLanguagePrompt(): void {
-    console.log('Showing language prompt');
-    this.showLanguagePrompt = true;
-    
+    this.languagePromptService.show();
+
     // Auto-dismiss after 12 seconds if not interacted with
-    setTimeout(() => {
-      if (this.showLanguagePrompt) {
-        this.dismissLanguagePrompt();
-      }
+    this.languagePromptTimer = setTimeout(() => {
+      this.languagePromptTimer = null;
+      this.dismissLanguagePrompt();
     }, 12000);
   }
 
@@ -165,7 +187,27 @@ export class HeaderComponent implements OnInit, AfterViewInit {
   }
 
   dismissLanguagePrompt(): void {
-    this.showLanguagePrompt = false;
+    if (this.languagePromptTimer) {
+      clearTimeout(this.languagePromptTimer);
+      this.languagePromptTimer = null;
+    }
+    this.languagePromptService.dismiss();
+  }
+
+  /**
+   * Reset to the top when changing pages. iOS Safari can reapply the previous
+   * scroll offset after the route view swaps (and may restore it from history),
+   * so repeat the reset after the new view has painted.
+   */
+  private scrollPageToTop(): void {
+    if (!this.isBrowser) return;
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const toTop = () => window.scrollTo(0, 0);
+    toTop();
+    requestAnimationFrame(() => {
+      toTop();
+      setTimeout(toTop, 0);
+    });
   }
 
   private updateHeaderHeight(): void {

@@ -35,6 +35,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
   from { opacity: 0; transform: translateX(28px); }
   to { opacity: 1; transform: translateX(0); }
 }
+.section-panel--awaiting-scroll { opacity: 0; animation: none; }
 .section-panel--from-left { animation: section-slide-left .4s ease-out; }
 .section-panel--from-right { animation: section-slide-right .4s ease-out; }
 @media (prefers-reduced-motion: reduce) {
@@ -228,7 +229,9 @@ dd { font-size: 1rem; overflow-wrap: anywhere; }
   }
   .court-title > span:first-child { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .details-label { font-size: clamp(0.62rem, 2.35vw, 0.72rem); line-height: 1.2; flex-shrink: 0; }
-  .court-drawer { scroll-margin-top: calc(var(--header-height, 160px) + 16px); }
+  .court-drawer,
+  #directory-section,
+  #visits-section { scroll-margin-top: calc(var(--header-height, 160px) + 16px); }
   .staff { flex-direction: column; align-items: flex-start; gap: .25rem; }
   .staff-contact { margin-left: 0; }
 }

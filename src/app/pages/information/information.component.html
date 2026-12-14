@@ -1,12 +1,12 @@
 <div class="information-page" [attr.lang]="lang" [class.awaiting-section]="awaitingSectionChoice" [class.section-picked]="contentVisible">
   <div class="choices" [attr.aria-label]="'info.aria.choose' | translate">
-    <button type="button" class="choice" [class.selected]="section === 'courthouse'" [attr.aria-pressed]="section === 'courthouse'" (click)="selectSection('courthouse')">
+    <button type="button" class="choice" [class.selected]="contentVisible && section === 'courthouse'" [attr.aria-pressed]="contentVisible && section === 'courthouse'" (click)="selectSection('courthouse')">
       <span>
         <strong>{{ 'info.choice.courthouse' | translate }}</strong>
         <small class="choice-cta choice-cta--hint">{{ 'info.choice.tap' | translate }}</small>
       </span>
     </button>
-    <button type="button" class="choice" [class.selected]="section === 'jail'" [attr.aria-pressed]="section === 'jail'" (click)="selectSection('jail')">
+    <button type="button" class="choice" [class.selected]="contentVisible && section === 'jail'" [attr.aria-pressed]="contentVisible && section === 'jail'" (click)="selectSection('jail')">
       <span>
         <strong>{{ 'info.choice.jail' | translate }}</strong>
         <small class="choice-cta choice-cta--hint">{{ 'info.choice.tap' | translate }}</small>
@@ -17,7 +17,8 @@
   <div
     id="courthouse-view"
     class="section-panel"
-    *ngIf="contentVisible && section === 'courthouse'"
+    *ngIf="section === 'courthouse'"
+    [class.section-panel--awaiting-scroll]="scrollRevealPending"
     [class.section-panel--from-left]="sectionEnter === 'left'"
     [class.section-panel--from-right]="sectionEnter === 'right'"
   >
@@ -44,7 +45,7 @@
       </div>
     </section>
 
-    <section class="card" aria-labelledby="directory-heading">
+    <section id="directory-section" class="card" aria-labelledby="directory-heading">
       <div class="directory-header">
         <div><h2 id="directory-heading">{{ 'info.directory.title' | translate }}</h2></div>
         <a class="source-link" [href]="directoryUrl" target="_blank" rel="noopener noreferrer">{{ 'info.directory.official' | translate }}</a>
@@ -59,13 +60,13 @@
             <section class="court-drawer" [style.--court-position]="position" [id]="'court-details-' + courtId(court)" [hidden]="expandedCourt !== court" [attr.aria-label]="court.name + ' details'">
               <h3>{{ court.name }}</h3>
               <dl class="court-info">
-                <div *ngIf="court.name !== 'District Clerk’s Office' && court.name !== 'County Court #5'">
+                <div *ngIf="court.hours">
                   <dt>{{ 'info.court.hours' | translate }}</dt>
-                  <dd>{{ court.hours ? localizeOfficeHours(lang, court.hours) : ('info.court.hours_missing' | translate) }}</dd>
+                  <dd>{{ localizeOfficeHours(lang, court.hours) }}</dd>
                 </div>
                 <div>
                   <dt>{{ 'info.court.physical_address' | translate }}</dt>
-                  <dd>100 N. Closner Blvd.<ng-container *ngIf="court.floor !== 'Not listed'">, {{ localizeFloor(lang, court.floor) }}</ng-container><br>Edinburg, TX 78539</dd>
+                  <dd>{{ court.address || '100 N. Closner Blvd.' }}<ng-container *ngIf="court.floor !== 'Not listed'">, {{ localizeFloor(lang, court.floor) }}</ng-container><br>Edinburg, TX 78539</dd>
                 </div>
                 <div><dt>{{ 'info.court.phone' | translate }}</dt><dd><a [href]="phoneLink(court.phone)">{{ formatPhone(court.phone) }}</a></dd></div>
                 <div *ngIf="court.tollFree"><dt>{{ 'info.court.toll_free' | translate }}</dt><dd><a [href]="phoneLink(court.tollFree)">{{ formatPhone(court.tollFree) }}</a></dd></div>
@@ -94,7 +95,7 @@
                   <li class="staff" *ngFor="let staff of court.staff">
                     <div class="staff-identity">
                       <img *ngIf="court.staffPhotos?.[staff[0]] as photo" class="staff-photo" [src]="photo" [alt]="staff[0]" width="56" height="56" loading="lazy">
-                      <span *ngIf="court.staffInitials?.[staff[0]] as initials" class="staff-initials" aria-hidden="true">{{ initials }}</span>
+                      <span *ngIf="!court.staffPhotos?.[staff[0]] && court.staffInitials?.[staff[0]] as initials" class="staff-initials" aria-hidden="true">{{ initials }}</span>
                       <div><strong class="staff-name">{{ staff[0] }}</strong><span class="staff-role">{{ localizeStaffRole(lang, staff[1]) }}</span></div>
                     </div>
                     <div class="staff-contact" [class.staff-contact-inline]="!!staff[4]">
@@ -108,17 +109,14 @@
           </ng-container>
         </div>
       </div>
-      <p class="notice">
-        {{ 'info.court.official_notice_before' | translate }}
-        <a [href]="directoryUrl" target="_blank" rel="noopener noreferrer">{{ 'info.court.official_listing' | translate }}</a>
-      </p>
     </section>
   </div>
 
   <div
     id="jail-view"
     class="section-panel"
-    *ngIf="contentVisible && section === 'jail'"
+    *ngIf="section === 'jail'"
+    [class.section-panel--awaiting-scroll]="scrollRevealPending"
     [class.section-panel--from-left]="sectionEnter === 'left'"
     [class.section-panel--from-right]="sectionEnter === 'right'"
   >
@@ -159,7 +157,7 @@
         <p>{{ 'info.inmate.communication.before_link' | translate }} <a [href]="inmateCommunicationUrl" target="_blank" rel="noopener noreferrer">{{ 'info.inmate.search.link' | translate }}</a>.</p>
       </div>
     </section>
-    <section class="card visits" aria-labelledby="visits-heading">
+    <section id="visits-section" class="card visits" aria-labelledby="visits-heading">
       <h2 id="visits-heading">{{ 'info.visits.title' | translate }}</h2>
       <label class="visit-day-picker" id="visit-day-select-label" for="visit-day-select">{{ 'info.visits.select_day' | translate }}</label>
       <select
