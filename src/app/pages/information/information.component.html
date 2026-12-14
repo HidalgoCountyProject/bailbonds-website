@@ -59,13 +59,13 @@
             <section class="court-drawer" [style.--court-position]="position" [id]="'court-details-' + courtId(court)" [hidden]="expandedCourt !== court" [attr.aria-label]="court.name + ' details'">
               <h3>{{ court.name }}</h3>
               <dl class="court-info">
-                <div *ngIf="court.name !== 'District Clerk’s Office' && court.name !== 'County Court #5'">
+                <div *ngIf="court.hours">
                   <dt>{{ 'info.court.hours' | translate }}</dt>
-                  <dd>{{ court.hours ? localizeOfficeHours(lang, court.hours) : ('info.court.hours_missing' | translate) }}</dd>
+                  <dd>{{ localizeOfficeHours(lang, court.hours) }}</dd>
                 </div>
                 <div>
                   <dt>{{ 'info.court.physical_address' | translate }}</dt>
-                  <dd>100 N. Closner Blvd.<ng-container *ngIf="court.floor !== 'Not listed'">, {{ localizeFloor(lang, court.floor) }}</ng-container><br>Edinburg, TX 78539</dd>
+                  <dd>{{ court.address || '100 N. Closner Blvd.' }}<ng-container *ngIf="court.floor !== 'Not listed'">, {{ localizeFloor(lang, court.floor) }}</ng-container><br>Edinburg, TX 78539</dd>
                 </div>
                 <div><dt>{{ 'info.court.phone' | translate }}</dt><dd><a [href]="phoneLink(court.phone)">{{ formatPhone(court.phone) }}</a></dd></div>
                 <div *ngIf="court.tollFree"><dt>{{ 'info.court.toll_free' | translate }}</dt><dd><a [href]="phoneLink(court.tollFree)">{{ formatPhone(court.tollFree) }}</a></dd></div>
@@ -94,7 +94,7 @@
                   <li class="staff" *ngFor="let staff of court.staff">
                     <div class="staff-identity">
                       <img *ngIf="court.staffPhotos?.[staff[0]] as photo" class="staff-photo" [src]="photo" [alt]="staff[0]" width="56" height="56" loading="lazy">
-                      <span *ngIf="court.staffInitials?.[staff[0]] as initials" class="staff-initials" aria-hidden="true">{{ initials }}</span>
+                      <span *ngIf="!court.staffPhotos?.[staff[0]] && court.staffInitials?.[staff[0]] as initials" class="staff-initials" aria-hidden="true">{{ initials }}</span>
                       <div><strong class="staff-name">{{ staff[0] }}</strong><span class="staff-role">{{ localizeStaffRole(lang, staff[1]) }}</span></div>
                     </div>
                     <div class="staff-contact" [class.staff-contact-inline]="!!staff[4]">

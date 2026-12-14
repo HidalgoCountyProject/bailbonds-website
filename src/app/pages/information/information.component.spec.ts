@@ -30,12 +30,12 @@ describe('InformationComponent', () => {
     buttons[0].click();
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelectorAll('.court-drawer:not([hidden])').length).toBe(1);
-    buttons[4].click();
+    buttons[2].click();
     fixture.detectChanges();
     expect(buttons[0].getAttribute('aria-expanded')).toBe('false');
-    expect(buttons[4].getAttribute('aria-expanded')).toBe('true');
+    expect(buttons[2].getAttribute('aria-expanded')).toBe('true');
     expect(fixture.nativeElement.querySelector('.court-drawer:not([hidden])').textContent).toContain('County Court #2');
-    buttons[4].click();
+    buttons[2].click();
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelectorAll('.court-drawer:not([hidden])').length).toBe(0);
   });
